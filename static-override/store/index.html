@@ -6,44 +6,44 @@
 <title>Ariya Sarrafzadeh — Direct USDC Storefront (16 Production Kits)</title>
 <style>
   :root {
-    --bg-canvas: #ECECEE;
-    --bg-elevated-solid: #FFFFFF;
-    --bg-recessed: #DFDFE3;
-    --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.68) 100%);
-    --glass-dock: linear-gradient(180deg, rgba(250, 250, 252, 0.90) 0%, rgba(242, 242, 245, 0.78) 100%);
+    --bg-canvas: #f5f5f7;
+    --bg-elevated-solid: #ffffff;
+    --bg-recessed: #e8e8ed;
+    --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.78) 100%);
+    --glass-dock: linear-gradient(180deg, rgba(250, 250, 252, 0.92) 0%, rgba(245, 245, 247, 0.82) 100%);
     --glass-blur: blur(32px) saturate(190%);
-    --glass-border-outer: rgba(0, 0, 0, 0.14);
+    --glass-border-outer: #d2d2d7;
     --glass-bevel-top: inset 0 1.5px 0 0 rgba(255, 255, 255, 1);
-    --glass-bevel-bottom: inset 0 -1.5px 0 0 rgba(0, 0, 0, 0.08);
+    --glass-bevel-bottom: inset 0 -1.5px 0 0 rgba(8, 38, 29, 0.06);
     --glass-bevel-sides: inset 0 0 0 1px rgba(255, 255, 255, 0.75);
     --glass-shadow-3d:
-      0 20px 38px -10px rgba(0, 0, 0, 0.12),
-      0 8px 16px -4px rgba(0, 0, 0, 0.07),
-      0 1px 2px 0 rgba(0, 0, 0, 0.08);
-    --text-primary: #111113;
-    --text-secondary: #48484D;
-    --text-tertiary: #6E6E75;
-    --separator-line: rgba(0, 0, 0, 0.13);
+      0 20px 38px -10px rgba(8, 38, 29, 0.10),
+      0 8px 16px -4px rgba(8, 38, 29, 0.06),
+      0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    --text-primary: #1d1d1f;
+    --text-secondary: #333336;
+    --text-tertiary: #6e6e73;
+    --separator-line: #d2d2d7;
     --separator-highlight: rgba(255, 255, 255, 0.9);
-    --btn-primary-bg: linear-gradient(180deg, #2C2C30 0%, #141416 100%);
-    --btn-primary-text: #FFFFFF;
+    --btn-primary-bg: linear-gradient(180deg, #166e54 0%, #0e5a44 100%);
+    --btn-primary-text: #ffffff;
     --btn-primary-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
-      inset 0 -1.5px 0 0 rgba(0, 0, 0, 0.6),
-      0 6px 14px -2px rgba(0, 0, 0, 0.28),
-      0 2px 4px 0 rgba(0, 0, 0, 0.18);
-    --btn-secondary-bg: linear-gradient(180deg, #FFFFFF 0%, #EFEFF2 100%);
-    --btn-secondary-text: #111113;
-    --btn-secondary-border: rgba(0, 0, 0, 0.16);
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+      inset 0 -1.5px 0 0 #08261d,
+      0 6px 14px -2px rgba(14, 90, 68, 0.28),
+      0 2px 4px 0 rgba(8, 38, 29, 0.16);
+    --btn-secondary-bg: linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%);
+    --btn-secondary-text: #08261d;
+    --btn-secondary-border: #c4e3d5;
     --btn-secondary-shadow:
-      inset 0 1.5px 0 0 #FFFFFF,
-      inset 0 -1.5px 0 0 rgba(0, 0, 0, 0.08),
-      0 4px 10px -2px rgba(0, 0, 0, 0.09);
-    --input-bg: rgba(235, 235, 240, 0.75);
-    --input-border: rgba(0, 0, 0, 0.18);
-    --input-shadow-recessed: inset 0 2px 4px rgba(0, 0, 0, 0.07), 0 1px 0 rgba(255, 255, 255, 0.85);
-    --status-success: #1E9E34;
-    --status-warning: #D97706;
+      inset 0 1.5px 0 0 #ffffff,
+      inset 0 -1.5px 0 0 rgba(14, 90, 68, 0.08),
+      0 4px 10px -2px rgba(8, 38, 29, 0.08);
+    --input-bg: #e8e8ed;
+    --input-border: #d2d2d7;
+    --input-shadow-recessed: inset 0 2px 4px rgba(0, 0, 0, 0.06), 0 1px 0 rgba(255, 255, 255, 0.85);
+    --status-success: #0e5a44;
+    --status-warning: #8c4426;
   }
 
   * { box-sizing: border-box; }
@@ -77,8 +77,8 @@
     gap: 16px;
   }
   .border-green {
-    border: 1.5px solid rgba(30, 158, 52, 0.50);
-    box-shadow: inset 0 0 0 1px rgba(30, 158, 52, 0.20), var(--glass-bevel-top), var(--glass-bevel-bottom), var(--glass-shadow-3d);
+    border: 1.5px solid rgba(14, 90, 68, 0.42);
+    box-shadow: inset 0 0 0 1px rgba(14, 90, 68, 0.14), var(--glass-bevel-top), var(--glass-bevel-bottom), var(--glass-shadow-3d);
   }
   .etched-hr {
     border: 0; height: 1px;
@@ -125,7 +125,10 @@
     background: var(--btn-primary-bg);
     color: var(--btn-primary-text);
     box-shadow: var(--btn-primary-shadow);
-    border: 1px solid rgba(0, 0, 0, 0.2);
+    border: 1px solid #08261d;
+  }
+  .btn-primary:hover {
+    background: linear-gradient(180deg, #0e5a44 0%, #08261d 100%);
   }
   .btn-secondary {
     background: var(--btn-secondary-bg);
