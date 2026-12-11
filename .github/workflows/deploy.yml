@@ -33,6 +33,9 @@ jobs:
       - name: Build with Astro
         run: npm run build
 
+      - name: Overlay restored production pages
+        run: cp -r static-override/* dist/
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

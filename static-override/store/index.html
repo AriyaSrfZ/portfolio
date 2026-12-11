@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ariya Sarrafzadeh — Direct USDC Storefront (16 Production Kits)</title>
+<style>
+  :root {
+    --bg-canvas: #ECECEE;
+    --bg-elevated-solid: #FFFFFF;
+    --bg-recessed: #DFDFE3;
+    --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.68) 100%);
+    --glass-dock: linear-gradient(180deg, rgba(250, 250, 252, 0.90) 0%, rgba(242, 242, 245, 0.78) 100%);
+    --glass-blur: blur(32px) saturate(190%);
+    --glass-border-outer: rgba(0, 0, 0, 0.14);
+    --glass-bevel-top: inset 0 1.5px 0 0 rgba(255, 255, 255, 1);
+    --glass-bevel-bottom: inset 0 -1.5px 0 0 rgba(0, 0, 0, 0.08);
+    --glass-bevel-sides: inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+    --glass-shadow-3d:
+      0 20px 38px -10px rgba(0, 0, 0, 0.12),
+      0 8px 16px -4px rgba(0, 0, 0, 0.07),
+      0 1px 2px 0 rgba(0, 0, 0, 0.08);
+    --text-primary: #111113;
+    --text-secondary: #48484D;
+    --text-tertiary: #6E6E75;
+    --separator-line: rgba(0, 0, 0, 0.13);
+    --separator-highlight: rgba(255, 255, 255, 0.9);
+    --btn-primary-bg: linear-gradient(180deg, #2C2C30 0%, #141416 100%);
+    --btn-primary-text: #FFFFFF;
+    --btn-primary-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+      inset 0 -1.5px 0 0 rgba(0, 0, 0, 0.6),
+      0 6px 14px -2px rgba(0, 0, 0, 0.28),
+      0 2px 4px 0 rgba(0, 0, 0, 0.18);
+    --btn-secondary-bg: linear-gradient(180deg, #FFFFFF 0%, #EFEFF2 100%);
+    --btn-secondary-text: #111113;
+    --btn-secondary-border: rgba(0, 0, 0, 0.16);
+    --btn-secondary-shadow:
+      inset 0 1.5px 0 0 #FFFFFF,
+      inset 0 -1.5px 0 0 rgba(0, 0, 0, 0.08),
+      0 4px 10px -2px rgba(0, 0, 0, 0.09);
+    --input-bg: rgba(235, 235, 240, 0.75);
+    --input-border: rgba(0, 0, 0, 0.18);
+    --input-shadow-recessed: inset 0 2px 4px rgba(0, 0, 0, 0.07), 0 1px 0 rgba(255, 255, 255, 0.85);
+    --status-success: #1E9E34;
+    --status-warning: #D97706;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    padding: 40px 20px;
+  }
+  .container { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+  .hero-panel {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border-outer);
+    border-radius: 28px;
+    padding: 36px;
+    box-shadow: var(--glass-bevel-top), var(--glass-bevel-bottom), var(--glass-bevel-sides), var(--glass-shadow-3d);
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border-outer);
+    border-radius: 22px;
+    padding: 26px;
+    box-shadow: var(--glass-bevel-top), var(--glass-bevel-bottom), var(--glass-bevel-sides), var(--glass-shadow-3d);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .border-green {
+    border: 1.5px solid rgba(30, 158, 52, 0.50);
+    box-shadow: inset 0 0 0 1px rgba(30, 158, 52, 0.20), var(--glass-bevel-top), var(--glass-bevel-bottom), var(--glass-shadow-3d);
+  }
+  .etched-hr {
+    border: 0; height: 1px;
+    background: var(--separator-line);
+    box-shadow: 0 1px 0 0 var(--separator-highlight);
+    margin: 14px 0;
+  }
+  .price { font-variant-numeric: tabular-nums; font-size: 26px; font-weight: 800; color: var(--text-primary); }
+  .tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--status-success); margin-bottom: 6px; }
+  h1 { margin: 0 0 10px; font-size: 32px; letter-spacing: -0.025em; }
+  h2 { margin: 0 0 8px; font-size: 19px; }
+  p { margin: 0; color: var(--text-secondary); line-height: 1.5; font-size: 14.5px; }
+  .wallet-row {
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    box-shadow: var(--input-shadow-recessed);
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .wallet-addr {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 14px;
+    word-break: break-all;
+    color: var(--text-primary);
+  }
+  .btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 9999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    box-shadow: var(--btn-primary-shadow);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+  }
+  .btn-secondary {
+    background: var(--btn-secondary-bg);
+    color: var(--btn-secondary-text);
+    border: 1px solid var(--btn-secondary-border);
+    box-shadow: var(--btn-secondary-shadow);
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero-panel">
+      <div class="tag">Direct Self-Custody Store · Base Mainnet (eip155:8453) USDC</div>
+      <h1>16 Production Kits, Boilerplates &amp; Architecture Audits</h1>
+      <p>1) Send exact USDC on <strong>Base Mainnet</strong> to the address below. 2) Click <strong>Claim Delivery</strong> with your Base Tx Hash to receive the deliverable ZIP immediately.</p>
+      <hr class="etched-hr">
+      <div class="wallet-row">
+        <div>
+          <div style="font-size:12px; color:var(--text-tertiary); font-weight:600; margin-bottom:4px;">BASE MAINNET USDC ADDRESS (eip155:8453)</div>
+          <code class="wallet-addr" id="usdc-addr">0x971a6d6e35Fc184cD1B0CeD337EF266c6fD0C094</code>
+        </div>
+        <button class="btn-secondary" type="button" onclick="copyWallet(this)">Copy USDC Address</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="glass-card border-green">
+        <div>
+          <div class="tag">Fintech / Payments · Instant ZIP</div>
+          <h2>1. ISO 20022 &amp; Payment Switch Audit Kit</h2>
+          <p><strong>Find the payment-switch failures your logs are hiding before they cost you a settlement window.</strong> Audit checklists for ISO 20022 flows, failure-mode review templates, evidence pack structure + <code>audit_queries.sql</code>.</p>
+        </div>
+        <div>
+          <hr class="etched-hr">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <span class="price">$39 USDC</span>
+            <a class="btn-primary" href="mailto:ariasg2002@gmail.com?subject=Order%3A%20ISO%2020022%20Audit%20Kit%20(%2439%20USDC)&body=Base%20Tx%20Hash%3A%20%0ADelivery%20Email%3A%20">Claim Delivery</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card border-green">
+        <div>
+          <div class="tag">On-Chain Paywall · 15 Files ZIP</div>
+          <h2>2. x402 Base Mainnet USDC Paywall Starter</h2>
+          <p><strong>Put a USDC paywall in front of your API without building billing from scratch.</strong> x402 payment flow starter, Base USDC verification pattern, and delivery-claim handling.</p>
+        </div>
+        <div>
+          <hr class="etched-hr">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <span class="price">$49 USDC</span>
+            <a class="btn-primary" href="mailto:ariasg2002@gmail.com?subject=Order%3A%20x402%20Paywall%20Kit%20(%2449%20USDC)&body=Base%20Tx%20Hash%3A%20%0ADelivery%20Email%3A%20">Claim Delivery</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div>
+          <div class="tag">Auth Microservice · 36 Files ZIP</div>
+          <h2>3. Multi-Tenant RS256 Identity Service</h2>
+          <p>FastAPI RS256 JWT auth, JWKS endpoint, tenant/role provisioning, rate limiting, and timing-attack-resistant password checks.</p>
+        </div>
+        <div>
+          <hr class="etched-hr">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <span class="price">$49 USDC</span>
+            <a class="btn-primary" href="mailto:ariasg2002@gmail.com?subject=Order%3A%20RS256%20Identity%20Service%20(%2449%20USDC)&body=Base%20Tx%20Hash%3A%20%0ADelivery%20Email%3A%20">Claim Delivery</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div>
+          <div class="tag">Computer Vision / Docker · 42 Files ZIP</div>
+          <h2>4. Doc Barcode Scanner &amp; Analytics Console</h2>
+          <p>Dockerized multi-angle 1D/2D barcode scanner with auto-skew correction, 1D/2D generator, and Chart.js tenant analytics console.</p>
+        </div>
+        <div>
+          <hr class="etched-hr">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <span class="price">$49 USDC</span>
+            <a class="btn-primary" href="mailto:ariasg2002@gmail.com?subject=Order%3A%20Doc%20Barcode%20Scanner%20(%2449%20USDC)&body=Base%20Tx%20Hash%3A%20%0ADelivery%20Email%3A%20">Claim Delivery</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div>
+          <div class="tag">SaaS Starter · 62 Files ZIP</div>
+          <h2>5. Multi-Tenant Link Shortener &amp; Analytics</h2>
+          <p>FastAPI + SQLAlchemy multi-tenant URL shortener with GeoIP/analytics dashboard, rate limiting, and full test suite.</p>
+        </div>
+        <div>
+          <hr class="etched-hr">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <span class="price">$39 USDC</span>
+            <a class="btn-primary" href="mailto:ariasg2002@gmail.com?subject=Order%3A%20Multi-Tenant%20Link%20Shortener%20(%2439%20USDC)&body=Base%20Tx%20Hash%3A%20%0ADelivery%20Email%3A%20">Claim Delivery</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div>
+          <div class="tag">Market Data API · 8 Files ZIP</div>
+          <h2>6. Resilient Multi-Provider Crypto Price API</h2>
+          <p>Rate-limit-resilient FastAPI crypto price oracle with multi-provider fallback, bounded cache, OpenAPI spec, and tests.</p>
+        </div>
+        <div>
+          <hr class="etched-hr">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <span class="price">$29 USDC</span>
+            <a class="btn-primary" href="mailto:ariasg2002@gmail.com?subject=Order%3A%20Resilient%20Crypto%20Price%20API%20(%2429%20USDC)&body=Base%20Tx%20Hash%3A%20%0ADelivery%20Email%3A%20">Claim Delivery</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div>
+          <div class="tag">Automation Pipeline · Instant ZIP</div>
+          <h2>7. Graphite Engine — Vertical Video Pipeline</h2>
+          <p>Script-to-60fps vertical short render engine (Edge-TTS, Ken Burns zoom, burned subtitles, zero paid API required).</p>
+        </div>
+        <div>
+          <hr class="etched-hr">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <span class="price">$39 USDC</span>
+            <a class="btn-primary" href="mailto:ariasg2002@gmail.com?subject=Order%3A%20Graphite%20Engine%20(%2439%20USDC)&body=Base%20Tx%20Hash%3A%20%0ADelivery%20Email%3A%20">Claim Delivery</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div>
+          <div class="tag">Printable Kids PDF · Instant ZIP</div>
+          <h2>8. The Little Fox Who Fixed the Stars (EN/FA)</h2>
+          <p>5-page illustrated bilingual English-Persian bedtime storybook with printable coloring &amp; word-pair activities.</p>
+        </div>
+        <div>
+          <hr class="etched-hr">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <span class="price">$9 USDC</span>
+            <a class="btn-primary" href="mailto:ariasg2002@gmail.com?subject=Order%3A%20Bilingual%20Kids%20Storybook%20(%249%20USDC)&body=Base%20Tx%20Hash%3A%20%0ADelivery%20Email%3A%20">Claim Delivery</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card border-green">
+        <div>
+          <div class="tag">Fixed-Scope Consulting · 1–2 Weeks</div>
+          <h2>9. Payment-Failure Review / Architecture Blueprint</h2>
+          <p>Remote architecture review: load risks, target design, correctness rules, and phased build plan. 50% upfront.</p>
+        </div>
+        <div>
+          <hr class="etched-hr">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <span class="price">$600 – $1,500</span>
+            <a class="btn-primary" href="https://www.linkedin.com/in/ariya-sarrafzadeh/">Book via DM</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card border-green">
+        <div>
+          <div class="tag">Double-Entry Switch · 26 Files ZIP</div>
+          <h2>10. Aegis Payment Switch (Idempotency &amp; Ledger)</h2>
+          <p>High-concurrency payment switch with double-entry ledger, idempotency fallback, and hardened error recovery.</p>
+        </div>
+        <div>
+          <hr class="etched-hr">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <span class="price">$79 USDC</span>
+            <a class="btn-primary" href="mailto:ariasg2002@gmail.com?subject=Order%3A%20Aegis%20Payment%20Switch%20(%2479%20USDC)&body=Base%20Tx%20Hash%3A%20%0ADelivery%20Email%3A%20">Claim Delivery</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card border-green">
+        <div>
+          <div class="tag">Multi-Rail + Ecash · 156 Files ZIP</div>
+          <h2>11. MultiHopper Sovereign Payment Switch</h2>
+          <p><strong>Route payments across hops with reliability evidence, not hope.</strong> Multi-hop routing design, reliability/lab test structure, and ops runbook templates.</p>
+        </div>
+        <div>
+          <hr class="etched-hr">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <span class="price">$99 USDC</span>
+            <a class="btn-primary" href="mailto:ariasg2002@gmail.com?subject=Order%3A%20MultiHopper%20Switch%20(%2499%20USDC)&body=Base%20Tx%20Hash%3A%20%0ADelivery%20Email%3A%20">Claim Delivery</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div>
+          <div class="tag">Reliability Harness · 19 Files ZIP</div>
+          <h2>12. Transaction Reliability Lab (4 Failure Modes)</h2>
+          <p>Reproducible test harness for double-charge, ambiguous timeout, ledger drift, and reconciliation lag.</p>
+        </div>
+        <div>
+          <hr class="etched-hr">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <span class="price">$39 USDC</span>
+            <a class="btn-primary" href="mailto:ariasg2002@gmail.com?subject=Order%3A%20Transaction%20Reliability%20Lab%20(%2439%20USDC)&body=Base%20Tx%20Hash%3A%20%0ADelivery%20Email%3A%20">Claim Delivery</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div>
+          <div class="tag">Docker ETL + API · 35 Files ZIP</div>
+          <h2>13. Data Enrichment &amp; ETL Pipeline Starter</h2>
+          <p>Dockerized ETL pipeline and FastAPI enrichment service with hardened configuration and unit tests.</p>
+        </div>
+        <div>
+          <hr class="etched-hr">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <span class="price">$39 USDC</span>
+            <a class="btn-primary" href="mailto:ariasg2002@gmail.com?subject=Order%3A%20Data%20Enrichment%20Pipeline%20(%2439%20USDC)&body=Base%20Tx%20Hash%3A%20%0ADelivery%20Email%3A%20">Claim Delivery</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div>
+          <div class="tag">Local AI Gateway · 12 Files ZIP</div>
+          <h2>14. Smart-DB Local LLM Gateway &amp; Web UI</h2>
+          <p>Lightweight local LLM gateway and streaming UI with deadlock-free request handling.</p>
+        </div>
+        <div>
+          <hr class="etched-hr">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <span class="price">$29 USDC</span>
+            <a class="btn-primary" href="mailto:ariasg2002@gmail.com?subject=Order%3A%20Local%20LLM%20Gateway%20UI%20(%2429%20USDC)&body=Base%20Tx%20Hash%3A%20%0ADelivery%20Email%3A%20">Claim Delivery</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div>
+          <div class="tag">Remote Ops Bot · 17 Files ZIP</div>
+          <h2>15. Telegram Remote PC &amp; Server Ops Bot</h2>
+          <p>Webhook-ready Telegram operations bot with health checks, boot retry loop, and full unit test suite.</p>
+        </div>
+        <div>
+          <hr class="etched-hr">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <span class="price">$29 USDC</span>
+            <a class="btn-primary" href="mailto:ariasg2002@gmail.com?subject=Order%3A%20Telegram%20Ops%20Bot%20(%2429%20USDC)&body=Base%20Tx%20Hash%3A%20%0ADelivery%20Email%3A%20">Claim Delivery</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card border-green">
+        <div>
+          <div class="tag">Agent Ops Bundle · 7 Templates ZIP</div>
+          <h2>16. Agent Ops Template Pack (Launch $29 / Reg $49)</h2>
+          <p>Production operator templates: approval gates, daily ops checklist, identity setup, memory system, revival checklist, and swarm protocol.</p>
+        </div>
+        <div>
+          <hr class="etched-hr">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <span class="price">$29 USDC <small style="font-size:13px; color:var(--text-tertiary); font-weight:600;">(Reg $49)</small></span>
+            <a class="btn-primary" href="mailto:ariasg2002@gmail.com?subject=Order%3A%20Agent%20Ops%20Template%20Pack%20(%2429%20USDC)&body=Base%20Tx%20Hash%3A%20%0ADelivery%20Email%3A%20">Claim Delivery</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function copyWallet(btn) {
+      const addr = document.getElementById('usdc-addr').innerText.trim();
+      navigator.clipboard.writeText(addr).then(() => {
+        btn.innerText = 'Copied!';
+        setTimeout(() => { btn.innerText = 'Copy USDC Address'; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
