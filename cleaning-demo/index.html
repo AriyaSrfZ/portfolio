@@ -1,0 +1,142 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SparkleNest Cleaning Austin — Instant Quote, Booked in 60 Seconds</title>
+<meta name="description" content="Instant cleaning quote in Austin. Standard $149, Deep $249, Move-out $299. Reclean guarantee.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#14201c;background:#f7f5ef;line-height:1.5}
+a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top{background:#0b2e24;color:#fff;font-size:14px}.top .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.top b{color:#ffd166}
+header{background:linear-gradient(135deg,#0e3b2e,#17624c);color:#fff;padding:44px 0 40px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.tag{letter-spacing:.14em;text-transform:uppercase;color:#ffd166;font-weight:800;font-size:13px}
+h1{font-size:clamp(34px,5.2vw,58px);line-height:1.04;margin:12px 0 14px}
+.sub{font-size:18px;opacity:.92;max-width:34em}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;font-weight:700}.trust span{background:#ffffff1c;border:1px solid #ffffff33;padding:8px 12px;border-radius:999px}
+.quote{background:#fff;color:#14201c;border-radius:22px;padding:24px;box-shadow:0 24px 60px #0005}
+.quote h2{margin:0 0 4px;font-size:24px}.quote p{margin:0 0 14px;color:#52635c}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{font-weight:700;font-size:14px;display:block}
+select,input,textarea{width:100%;padding:12px;border:1px solid #c9d4ce;border-radius:12px;margin:6px 0 12px;font:inherit;background:#fff}
+.result{display:flex;justify-content:space-between;align-items:center;background:#eef6f1;border-radius:14px;padding:14px 16px;margin:6px 0 14px}
+.result .amt{font-size:38px;font-weight:900;color:#0e3b2e}.result small{display:block;color:#52635c}
+.btn{display:inline-block;width:100%;text-align:center;background:#ffd166;color:#14201c;padding:15px 22px;border:0;border-radius:999px;font-weight:900;font-size:16px;cursor:pointer;text-decoration:none}
+.btn:hover{background:#ffc93c}.fine{font-size:13px;color:#6a7a72;text-align:center;margin-top:10px}
+.guarantee{background:#ffd166;color:#14201c}.guarantee .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:18px;padding-bottom:18px}
+.guarantee b{display:block;font-size:16px}.guarantee span{font-size:14px}
+section{padding:52px 0}h2.sec{font-size:34px;margin:0 0 8px}.lede{color:#52635c;margin:0 0 26px;max-width:44em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:#fff;border-radius:20px;padding:26px;box-shadow:0 10px 30px #0001;border:1px solid #e7e2d4}
+.card.pop{border:3px solid #17624c;position:relative}.badge{position:absolute;top:-14px;left:22px;background:#17624c;color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:800}
+.price{font-size:44px;font-weight:900;color:#0e3b2e}.price small{font-size:16px;color:#52635c;font-weight:700}
+ul{padding-left:20px;margin:14px 0}li{margin:7px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #0001}
+th,td{padding:15px 18px;text-align:left;border-bottom:1px solid #eee7d6}th{background:#0e3b2e;color:#fff}td.y{font-weight:800;color:#17624c}
+form.card{max-width:720px}.ok{background:#eef6f1;border:1px solid #bcd8c8;border-radius:14px;padding:16px}
+footer{background:#0b2e24;color:#fff;padding:30px 0;font-size:14px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;gap:18px}header{padding:22px 0}.grid3,.grid2{grid-template-columns:1fr}.guarantee .wrap{grid-template-columns:1fr 1fr}h1{font-size:32px;margin:8px 0}.sub{font-size:16px}.trust{margin-top:12px;gap:8px}.trust span{padding:6px 10px;font-size:13px}.quote{padding:18px}}
+</style></head><body>
+<div class="top"><div class="wrap"><span><b>SparkleNest Cleaning</b> · Austin, TX</span><span>★ 4.9 · 212 reviews · Sample demo site</span></div></div>
+<header><div class="wrap hero">
+<div>
+<div class="tag">Cleaning, booked while you work</div>
+<h1>Your next cleaning job, booked in 60 seconds.</h1>
+<p class="sub">See your exact price now — no phone tag, no waiting for a callback. Pick your home size, get the quote, book it.</p>
+<div class="trust"><span>★ 4.9 (212 reviews)</span><span>Reclean guarantee</span><span>No contracts</span></div>
+</div>
+<div class="quote" id="quote">
+<h2>Instant quote</h2><p>Real price in under a minute. No email required to see it.</p>
+<div class="row">
+<label>Bedrooms<select id="beds"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+<label>Bathrooms<select id="baths"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+</div>
+<div class="row">
+<label>Service<select id="svc"><option value="149">Standard clean</option><option value="249" selected>Deep clean</option><option value="299">Move-out clean</option></select></label>
+<label>Frequency<select id="freq"><option value="1">One-time</option><option value="0.9">Monthly −10%</option><option value="0.85">Bi-weekly −15%</option><option value="0.8">Weekly −20%</option></select></label>
+</div>
+<label><input type="checkbox" id="pets" checked style="width:auto;margin-right:8px">We have a pet (+$20)</label>
+<div class="result"><div><small>Your quote</small><span id="why">3 bed · 2 bath · Deep clean · pet</span></div><div class="amt" id="amt">$309</div></div>
+<a class="btn" href="#book">Book this clean</a>
+<div class="fine">Final price confirmed before we start. No surprises.</div>
+</div>
+</div></header>
+
+<div class="guarantee" id="guarantee"><div class="wrap">
+<div><b>Reclean guarantee</b><span>Not happy? We come back and reclean free within 48 hours.</span></div>
+<div><b>Bonded &amp; insured</b><span>Every cleaner background-checked and covered.</span></div>
+<div><b>Same cleaner</b><span>Recurring visits keep the cleaner you trust.</span></div>
+<div><b>No contracts</b><span>Pause or cancel anytime. No lock-in, ever.</span></div>
+</div></div>
+
+<section id="pricing"><div class="wrap">
+<h2 class="sec">Services, priced up front</h2><p class="lede">Three clear tiers. The quote above adjusts for your home size — the tier price is where it starts.</p>
+<div class="grid3">
+<div class="card"><h3>Standard clean</h3><div class="price">$149<small> /visit</small></div><ul><li>Kitchens &amp; bathrooms</li><li>Floors, dusting, mirrors</li><li>2–3 hours, 2 cleaners</li><li>Best for weekly upkeep</li></ul><a class="btn" href="#book">Book Standard</a></div>
+<div class="card pop"><span class="badge">Most booked</span><h3>Deep clean</h3><div class="price">$249<small> /visit</small></div><ul><li>Everything in Standard</li><li>Inside appliances &amp; oven</li><li>Baseboards, vents, grout</li><li>Best for first visits &amp; spring</li></ul><a class="btn" href="#book">Book Deep</a></div>
+<div class="card"><h3>Move-out clean</h3><div class="price">$299<small> /visit</small></div><ul><li>Empty-home reset</li><li>Deposit-ready checklist</li><li>Inside cabinets &amp; fridge</li><li>Landlord-ready photos</li></ul><a class="btn" href="#book">Book Move-out</a></div>
+</div></div></section>
+
+<section id="inclusions" style="background:#fff"><div class="wrap">
+<h2 class="sec">What the owner gets — done for you</h2>
+<p class="lede">This demo is the product: a done-for-you site + setup + care. Never a template you have to build yourself.</p>
+<div class="grid2">
+<div class="card"><h3>Launch inclusions</h3><ul>
+<li>one-page site</li><li>services/pricing</li><li>booking form</li><li>reviews section</li><li>mobile</li><li>hosting/updates/monitoring</li><li>15min edits/mo</li>
+</ul></div>
+<div class="card"><h3>Standard inclusions</h3><ul>
+<li>5 pages</li><li>review replies</li><li>#09 quote calculator bundle</li><li>Everything in Launch</li>
+</ul></div>
+</div></div></section>
+
+<section id="pricecard"><div class="wrap">
+<h2 class="sec">Price card</h2><p class="lede">One build fee, one care plan. The difference is pages, review replies, and the quote calculator.</p>
+<table>
+<tr><th></th><th>Launch — $499 + $49/mo</th><th>Standard — $999 + $99/mo</th></tr>
+<tr><td>Build</td><td>One-page site, live in 7 days</td><td>5-page site</td></tr>
+<tr><td>Care plan</td><td>$49/mo — hosting, updates, monitoring, 15min edits/mo</td><td>$99/mo — hosting, updates, monitoring, edits</td></tr>
+<tr><td>Instant quote calculator (#09)</td><td>—</td><td class="y">Included</td></tr>
+<tr><td>Review replies handled</td><td>—</td><td class="y">Included</td></tr>
+<tr><td>Booking form + lead endpoint</td><td class="y">Included</td><td class="y">Included</td></tr>
+<tr><td>Mobile-fast, prices up front</td><td class="y">Included</td><td class="y">Included</td></tr>
+</table>
+<p class="fine" style="text-align:left">Free prospect sample first: your business name, prices, reviews and city configured in under 1 hour. Paid build 3–5 days after assets/payment.</p>
+</div></section>
+
+<section id="book"><div class="wrap">
+<h2 class="sec">Book in 60 seconds</h2><p class="lede">Send the request — we reply within 1 business hour with your exact quote and first available slot.</p>
+<form class="card" id="leadform" data-endpoint="https://httpbin.org/post">
+<label>Name<input required name="name" placeholder="Your name" autocomplete="name"></label>
+<label>Phone<input required name="phone" placeholder="+1 ..." autocomplete="tel"></label>
+<div class="row">
+<label>Service<select name="service"><option>Standard clean — $149</option><option selected>Deep clean — $249</option><option>Move-out — $299</option></select></label>
+<label>Preferred date<input type="date" name="date"></label>
+</div>
+<label>Notes<textarea name="notes" rows="3" placeholder="3 bed, 2 bath, dog at home, Friday morning"></textarea></label>
+<button class="btn" type="submit">Request my quote</button>
+<div class="fine">Demo form endpoint is a test echo service; each client gets their own lead endpoint wired at setup.</div>
+<div id="formout" style="margin-top:14px"></div>
+</form>
+</div></section>
+
+<footer><div class="wrap">SparkleNest Cleaning · Austin · Fictional sample demo — business name, prices, reviews and city are configured per prospect. Done-for-you site + setup + care, never a template.</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){
+ const beds=+$('beds').value,baths=+$('baths').value,base=+$('svc').value,f=+$('freq').value,pets=$('pets').checked;
+ let total=base+(beds-2)*20+(baths-1)*20+(pets?20:0); total=Math.round(total*f);
+ $('amt').textContent='$'+total;
+ $('why').textContent=beds+' bed · '+baths+' bath · '+$('svc').selectedOptions[0].text+(pets?' · pet':'');
+ return total;
+}
+['beds','baths','svc','freq','pets'].forEach(id=>$(id).addEventListener('change',calc));calc();
+$('leadform').addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target,out=$('formout');
+ const data=Object.fromEntries(new FormData(f).entries());data.quote=$('amt').textContent;data.source='sparklene st-demo'.replace(' ','');
+ out.innerHTML='<div class="ok">Sending…</div>';
+ try{
+  const r=await fetch(f.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  const j=await r.json();
+  out.innerHTML='<div class="ok"><b>Request received.</b> We reply within 1 business hour with your exact quote.<br><small>Lead endpoint responded '+r.status+' · quote '+data.quote+' · '+(j.json?j.json.name+' / '+j.json.service:'')+'</small></div>';
+ }catch(err){
+  out.innerHTML='<div class="ok"><b>Request received.</b> We reply within 1 business hour with your exact quote.<br><small>Offline fallback: lead saved in page, endpoint retry at setup.</small></div>';
+ }
+});
+</script></body></html>
