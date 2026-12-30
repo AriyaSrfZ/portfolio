@@ -102,7 +102,10 @@ footer{background:#0b2e24;color:#fff;padding:30px 0;font-size:14px}
 
 <section id="book"><div class="wrap">
 <h2 class="sec">Book in 60 seconds</h2><p class="lede">Send the request — we reply within 1 business hour with your exact quote and first available slot.</p>
-<form class="card" id="leadform" data-endpoint="https://httpbin.org/post">
+<!-- Lead endpoint: set data-endpoint to the CLIENT-OWNED https endpoint at setup
+     (client's Formspree/FormSubmit form, CRM webhook, or own server). Empty = demo mode:
+     nothing is sent anywhere and the page says so. Never point this at a public echo/test service. -->
+<form class="card" id="leadform" data-endpoint="">
 <label>Name<input required name="name" placeholder="Your name" autocomplete="name"></label>
 <label>Phone<input required name="phone" placeholder="+1 ..." autocomplete="tel"></label>
 <div class="row">
@@ -111,7 +114,7 @@ footer{background:#0b2e24;color:#fff;padding:30px 0;font-size:14px}
 </div>
 <label>Notes<textarea name="notes" rows="3" placeholder="3 bed, 2 bath, dog at home, Friday morning"></textarea></label>
 <button class="btn" type="submit">Request my quote</button>
-<div class="fine">Demo form endpoint is a test echo service; each client gets their own lead endpoint wired at setup.</div>
+<div class="fine">Demo only: this form sends nothing anywhere. At setup it is wired to the business owner's own lead endpoint (their inbox/CRM), and only then does it submit.</div>
 <div id="formout" style="margin-top:14px"></div>
 </form>
 </div></section>
@@ -127,16 +130,38 @@ function calc(){
  return total;
 }
 ['beds','baths','svc','freq','pets'].forEach(id=>$(id).addEventListener('change',calc));calc();
+function showOut(kind,title,detail){
+ const out=$('formout');out.replaceChildren();
+ const box=document.createElement('div');box.className='ok';
+ if(kind==='err')box.style.cssText='background:#fdf0ec;border-color:#e5b8a8';
+ if(kind==='demo')box.style.cssText='background:#fff6dd;border-color:#e8cf8a';
+ const b=document.createElement('b');b.textContent=title;box.append(b);
+ if(detail){box.append(document.createElement('br'));
+  const s=document.createElement('small');s.textContent=detail;box.append(s);}
+ out.append(box);
+}
 $('leadform').addEventListener('submit',async e=>{
- e.preventDefault();const f=e.target,out=$('formout');
- const data=Object.fromEntries(new FormData(f).entries());data.quote=$('amt').textContent;data.source='sparklene st-demo'.replace(' ','');
- out.innerHTML='<div class="ok">Sending…</div>';
- try{
-  const r=await fetch(f.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-  const j=await r.json();
-  out.innerHTML='<div class="ok"><b>Request received.</b> We reply within 1 business hour with your exact quote.<br><small>Lead endpoint responded '+r.status+' · quote '+data.quote+' · '+(j.json?j.json.name+' / '+j.json.service:'')+'</small></div>';
- }catch(err){
-  out.innerHTML='<div class="ok"><b>Request received.</b> We reply within 1 business hour with your exact quote.<br><small>Offline fallback: lead saved in page, endpoint retry at setup.</small></div>';
+ e.preventDefault();const f=e.target,btn=f.querySelector('button[type=submit]');
+ const data=Object.fromEntries(new FormData(f).entries());
+ data.quote=$('amt').textContent;data.source='sparklenest-demo';
+ const ep=(f.dataset.endpoint||'').trim();
+ if(!ep){
+  // Demo mode: no endpoint configured -> send NOTHING, say exactly that.
+  showOut('demo','Demo only — nothing was sent.',
+   'This sample has no lead endpoint wired, so your details stayed in this page. Quote shown: '+data.quote+' · '+data.service+'. On a live client site this form posts to the owner\u2019s own endpoint.');
+  return;
  }
+ let url;try{url=new URL(ep);}catch(_){showOut('err','Not sent — endpoint misconfigured.','Please call us instead; nothing was submitted.');return;}
+ if(url.protocol!=='https:'&&url.hostname!=='127.0.0.1'&&url.hostname!=='localhost'){
+  showOut('err','Not sent — insecure endpoint refused.','Nothing was submitted.');return;}
+ btn.disabled=true;showOut('info','Sending\u2026','');
+ try{
+  const r=await fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  showOut('ok','Request received.','We reply within 1 business hour with your exact quote. Quote: '+data.quote+' \u00b7 '+data.service);
+  f.reset();
+ }catch(err){
+  showOut('err','Not sent — delivery failed ('+err.message+').','Your request did NOT go through. Please try again or call us.');
+ }finally{btn.disabled=false;}
 });
 </script></body></html>
